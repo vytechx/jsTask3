@@ -1,12 +1,13 @@
 import { increment, reset } from './counter.js';
 
+document.getElementById('count').textContent = reset();
 
 document.getElementById('incrementBtn').addEventListener('click', () => {
-    increment();
+    document.getElementById('count').textContent = increment();
 });
 
 document.getElementById('resetBtn').addEventListener('click', () => {
-    reset();
+    document.getElementById('count').textContent = reset();
 });
 
 
@@ -19,7 +20,7 @@ form.addEventListener('submit', (event) => {
     errorElem.textContent = "";
     welcomeElem.textContent = "";
     if (input.value.length >= 3) {
-        welcomeElem.textContent = "Welcome!";
+        welcomeElem.textContent = `Welcome, ${input.value}!`;
         input.value = "";
     }
     else {
